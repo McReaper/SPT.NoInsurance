@@ -1,5 +1,7 @@
 # SPT.NoInsurance
 
+[![Downloads](https://img.shields.io/github/downloads/McReaper/SPT.NoInsurance/total)](https://github.com/McReaper/SPT.NoInsurance/releases)
+
 Client mod for **SPT 4.1.6** that skips the insurance screen when you queue for a raid as a PMC.
 
 Port of [vibrantrida/no-insurance](https://gitlab.com/vibrantrida/no-insurance) (0BSD) to SPT 4.x.
