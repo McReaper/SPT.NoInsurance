@@ -1,26 +1,26 @@
 using System.Reflection;
 using EFT;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 
 namespace NoInsurance.Patches
 {
     /// <summary>
-    /// In SPT 4.x, MainMenuShowOperation.method_51 builds and shows the matchmaker insurance screen,
-    /// then continues to method_52 (the "ready / accept" step). We skip the screen entirely and go
-    /// straight to method_52, without touching RaidSettings.RaidMode (which Fika and group logic rely on).
+    /// MatchmakerOperation.ShowMatchmakerInsuranceScreen builds the insurance screen. Its Next
+    /// handler is ShowMatchmakerAcceptScreen. We skip the screen and go straight to accept,
+    /// without touching RaidSettings.RaidMode.
     /// </summary>
     internal class SkipInsuranceScreen : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(MainMenuShowOperation), nameof(MainMenuShowOperation.method_51));
+            return AccessTools.Method(typeof(MatchmakerOperation), nameof(MatchmakerOperation.ShowMatchmakerInsuranceScreen));
         }
 
         [PatchPrefix]
-        private static bool Prefix(MainMenuShowOperation __instance)
+        private static bool Prefix(MatchmakerOperation __instance)
         {
-            __instance.method_52();
+            __instance.ShowMatchmakerAcceptScreen();
             return false;
         }
     }

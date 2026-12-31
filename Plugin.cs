@@ -1,18 +1,19 @@
 using BepInEx;
 using BepInEx.Logging;
+using BepInEx.Unity.IL2CPP;
 using NoInsurance.Patches;
 
 namespace NoInsurance
 {
-    [BepInPlugin("com.mcreaper.noinsurance", "No Insurance", "2.0.0")]
-    [BepInDependency("com.SPT.core", "4.0.0")]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin("com.mcreaper.noinsurance", "No Insurance", "3.0.0")]
+    [BepInDependency("com.sptushonka.core", ">=5.0.0")]
+    public class Plugin : BasePlugin
     {
         public static ManualLogSource LogSource;
 
-        private void Awake()
+        public override void Load()
         {
-            LogSource = Logger;
+            LogSource = Log;
 
             new SkipInsuranceScreen().Enable();
 
